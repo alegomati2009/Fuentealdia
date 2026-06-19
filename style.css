@@ -1,0 +1,208 @@
+/* Reset básico */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Diseño de la barra superior */
+header {
+    background-color: #005c53;
+    color: white;
+    padding: 15px 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+header p {
+    margin: 5px 0 0 0;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* Contenedor del mapa */
+#mapa {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.leaflet-popup-content-header {
+    font-weight: bold;
+    color: #005c53;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+}
+
+/* === LOGO EN LA ESQUINA SUPERIOR IZQUIERDA === */
+.map-logo {
+    position: absolute;
+    bottom: 20px; 
+    left: 10px;
+    z-index: 1000;
+    width: 70px;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 5px;
+    border-radius: 50%; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border: 2px solid #005c53;
+    pointer-events: none;
+}
+
+/* === SISTEMA DE CALIFICACIÓN Y OPINIONES === */
+.contenedor-resenas {
+    margin-top: 10px;
+    border-top: 1px dashed #ccc;
+    padding-top: 8px;
+    min-width: 220px;
+}
+
+.selector-estrellas {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-bottom: 5px;
+}
+
+.selector-estrellas input {
+    display: none;
+}
+
+.selector-estrellas label {
+    font-size: 20px;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+    margin-right: 2px;
+}
+
+.selector-estrellas input:checked ~ label,
+.selector-estrellas label:hover,
+.selector-estrellas label:hover ~ label {
+    color: #ffcc00;
+}
+
+.caja-opinion {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 12px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: none;
+    font-family: inherit;
+}
+
+.btn-guardar-resena {
+    background-color: #005c53;
+    color: white;
+    border: none;
+    padding: 6px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 4px;
+    width: 100%;
+    font-weight: bold;
+}
+
+.btn-guardar-resena:hover {
+    background-color: #003f39;
+}
+
+.seccion-historial {
+    max-height: 90px;
+    overflow-y: auto;
+    font-size: 11px;
+    color: #444;
+    margin-top: 6px;
+    background: #fdfdfd;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+.usuario-comentario {
+    font-weight: bold;
+    color: #005c53;
+}
+
+/* === VENTANA MODAL DE REGISTRO === */
+.modal-registro {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; 
+}
+
+.modal-contenido {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.modal-contenido h2 {
+    margin-top: 0;
+    color: #005c53;
+    font-size: 20px;
+}
+
+.modal-contenido input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.modal-contenido button {
+    background: #005c53;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-contenido button:hover {
+    background: #003f39;
+}
+
+/* Estado del usuario barra superior */
+.user-status-bar {
+    float: right;
+    font-size: 13px;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+.btn-logout {
+    background: none;
+    border: none;
+    color: #ff9999;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 5px;
+    font-weight: bold;
+}
